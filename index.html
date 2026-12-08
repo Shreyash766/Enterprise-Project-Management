@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>Enterprise Project Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Enterprise Project Management home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>EPM<span class="brand-dot">.</span></span>
+      </a>
+      <div class="workspace-switch">
+        <div class="workspace-icon">N</div>
+        <div class="workspace-copy"><strong>Northstar Studio</strong><small>Workspace</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="projects"><span class="nav-icon">▣</span> Projects <span class="nav-count" id="projectNavCount">8</span></button>
+        <button class="nav-item" data-page="tasks"><span class="nav-icon">☷</span> My tasks</button>
+        <button class="nav-item" data-page="kanban"><span class="nav-icon">▤</span> Kanban board</button>
+        <button class="nav-item" data-page="team"><span class="nav-icon">♧</span> Team</button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span> Analytics</button>
+      </nav>
+      <div class="nav-label nav-label-spaced">PERSONAL</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="notifications"><span class="nav-icon">♧</span> Notifications <span class="notification-dot"></span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Visit our help center for tips and guides.</p><button id="helpButton">Visit help center <span>↗</span></button></div>
+        <div class="profile-mini">
+          <div class="avatar avatar-purple">SM</div>
+          <div class="profile-copy"><strong>Shreyas Mehta</strong><small>Product manager</small></div>
+          <button class="more-button" aria-label="Profile menu">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions">
+          <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search anything..." /><kbd>⌘ K</kbd></label>
+          <button class="icon-button" id="themeToggle" title="Toggle theme">◐</button>
+          <button class="icon-button notification-button" data-page="notifications" title="Notifications">♧<i></i></button>
+          <div class="avatar avatar-purple top-avatar">SM</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page active" id="page-overview">
+          <div class="page-heading">
+            <div><div class="eyebrow">MONDAY, DECEMBER 07, 2026</div><h1>Good morning, Shreyas <span class="wave">✦</span></h1><p>Here's what's happening across your workspace today.</p></div>
+            <div class="heading-actions"><select id="roleSelect" class="select-control" aria-label="Switch dashboard role"><option value="manager">Manager view</option><option value="admin">Admin view</option><option value="employee">Employee view</option></select><button class="btn btn-primary" id="createProjectBtn"><span>＋</span> New project</button></div>
+          </div>
+          <div class="stats-grid" id="statsGrid">
+            <article class="stat-card"><div class="stat-top"><span>Total projects</span><span class="stat-icon violet">▣</span></div><div class="stat-value" id="statProjects">24</div><div class="stat-foot"><span class="trend positive">↗ 12.5%</span><span>vs. last month</span></div><div class="mini-bars"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:72%"></i><i style="height:100%"></i></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div><div class="stat-value">1,284</div><div class="stat-foot"><span class="trend positive">↗ 8.2%</span><span>vs. last month</span></div><div class="progress-track"><span style="width:72%"></span></div><small class="progress-caption">72% of monthly goal</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Team members</span><span class="stat-icon blue">♧</span></div><div class="stat-value" id="statTeam">48</div><div class="stat-foot"><span class="trend positive">↗ 4.3%</span><span>vs. last month</span></div><div class="avatar-stack"><span class="avatar avatar-pink">AI</span><span class="avatar avatar-blue">SK</span><span class="avatar avatar-orange">YP</span><span class="avatar avatar-purple">SM</span><span class="stack-more">+44</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span>Overdue tasks</span><span class="stat-icon orange">◷</span></div><div class="stat-value">18</div><div class="stat-foot"><span class="trend negative">↗ 2.4%</span><span>vs. last month</span></div><div class="overdue-note"><span class="overdue-dot"></span> Needs your attention</div></article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel project-panel">
+              <div class="panel-heading"><div><h2>Project progress</h2><p>Track your team's ongoing work</p></div><button class="text-button" data-page="projects">View all projects <span>→</span></button></div>
+              <div class="project-table-wrap"><table class="data-table"><thead><tr><th>PROJECT</th><th>STATUS</th><th>TEAM</th><th>PROGRESS</th><th>DUE DATE</th></tr></thead><tbody id="projectTableBody"></tbody></table></div>
+            </article>
+            <article class="panel activity-panel">
+              <div class="panel-heading"><div><h2>Activity feed</h2><p>Latest updates from your team</p></div><button class="dots-button">···</button></div>
+              <div class="activity-list" id="activityList"></div>
+              <button class="activity-more" data-page="notifications">View all activity <span>→</span></button>
+            </article>
+          </div>
+          <div class="bottom-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h2>Task overview</h2><p>Task completion over the last 7 days</p></div><select class="select-control compact"><option>This week</option><option>This month</option></select></div><div class="chart-legend"><span><i class="legend-dot purple-dot"></i>Completed</span><span><i class="legend-dot gray-dot"></i>Created</span></div><div class="bar-chart" id="taskChart"><div class="chart-y"><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div><div class="chart-bars"></div></div><div class="chart-x"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></article>
+            <article class="panel workload-panel"><div class="panel-heading"><div><h2>Team workload</h2><p>Current task distribution</p></div><button class="dots-button">···</button></div><div class="workload-body"><div class="donut"><div class="donut-inner"><strong>128</strong><small>Total tasks</small></div></div><div class="workload-legend"><div><i class="legend-dot purple-dot"></i><span>In progress</span><b>54</b></div><div><i class="legend-dot blue-dot"></i><span>In review</span><b>32</b></div><div><i class="legend-dot green-dot"></i><span>Completed</span><b>42</b></div></div></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-projects">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / PROJECTS</div><h1>Projects</h1><p>Plan, track, and deliver work across your organization.</p></div><button class="btn btn-primary" id="projectsCreateBtn">＋ New project</button></div>
+          <div class="toolbar"><label class="inline-search">⌕ <input id="projectSearch" placeholder="Search projects..." /></label><select class="select-control" id="projectFilter"><option value="all">All statuses</option><option>In progress</option><option>Planning</option><option>Completed</option><option>At risk</option></select><div class="toolbar-spacer"></div><button class="btn btn-secondary" id="projectSort">↕ Sort by name</button></div>
+          <div class="project-cards" id="projectCards"></div>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / TASKS</div><h1>My tasks</h1><p>Stay on top of your priorities and upcoming deadlines.</p></div><button class="btn btn-primary" id="createTaskBtn">＋ Add task</button></div>
+          <div class="task-summary"><div><strong id="taskTotal">12</strong><span>Assigned to me</span></div><div><strong>05</strong><span>Due this week</span></div><div><strong>03</strong><span>Completed</span></div><div><strong>02</strong><span>Overdue</span></div></div>
+          <div class="toolbar"><label class="inline-search">⌕ <input id="taskSearch" placeholder="Search tasks..." /></label><select class="select-control" id="taskStatusFilter"><option value="all">All statuses</option><option>To do</option><option>In progress</option><option>In review</option><option>Done</option></select></div>
+          <div class="panel task-list-panel"><table class="data-table"><thead><tr><th>TASK</th><th>PROJECT</th><th>PRIORITY</th><th>STATUS</th><th>DUE DATE</th><th></th></tr></thead><tbody id="taskTableBody"></tbody></table></div>
+        </section>
+
+        <section class="page" id="page-kanban">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / BOARD</div><h1>Kanban board</h1><p>Move work forward with a clear view of every task.</p></div><button class="btn btn-primary" id="kanbanAddBtn">＋ Add task</button></div>
+          <div class="kanban-toolbar"><div class="board-filter">Project: <select class="select-control compact"><option>All projects</option><option>Airline Reservation &amp; Operations Management System</option><option>Global Cybersecurity Operations Center (SOC) Dashboard</option><option>Enterprise Project Management Dashboard</option></select></div><span class="board-hint">Drag cards between columns to update status</span></div>
+          <div class="kanban-board" id="kanbanBoard"></div>
+        </section>
+
+        <section class="page" id="page-team">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / PEOPLE</div><h1>Team members</h1><p>Manage your people, roles, and collaboration.</p></div><button class="btn btn-primary" id="inviteBtn">＋ Invite member</button></div>
+          <div class="toolbar"><label class="inline-search">⌕ <input id="teamSearch" placeholder="Search members..." /></label><select class="select-control"><option>All departments</option><option>Design</option><option>Engineering</option><option>Marketing</option></select><div class="toolbar-spacer"></div><span class="muted">48 members</span></div>
+          <div class="team-grid" id="teamGrid"></div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><div class="eyebrow">INSIGHTS / REPORTS</div><h1>Analytics</h1><p>Understand performance and make informed decisions.</p></div><button class="btn btn-secondary" id="exportReport">↓ Export report</button></div>
+          <div class="stats-grid analytics-stats"><article class="stat-card"><div class="stat-top"><span>Delivery rate</span><span class="stat-icon green">↗</span></div><div class="stat-value">86.4%</div><div class="stat-foot"><span class="trend positive">+5.6%</span><span>vs. previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>Avg. cycle time</span><span class="stat-icon violet">◷</span></div><div class="stat-value">4.2 <small>days</small></div><div class="stat-foot"><span class="trend positive">-0.8 days</span><span>vs. previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>Team utilization</span><span class="stat-icon blue">♧</span></div><div class="stat-value">78.2%</div><div class="stat-foot"><span class="trend positive">+2.1%</span><span>vs. previous period</span></div></article><article class="stat-card"><div class="stat-top"><span>On-time delivery</span><span class="stat-icon orange">◉</span></div><div class="stat-value">92.8%</div><div class="stat-foot"><span class="trend positive">+3.4%</span><span>vs. previous period</span></div></article></div>
+          <div class="analytics-grid"><article class="panel"><div class="panel-heading"><div><h2>Project performance</h2><p>Completion by project</p></div><span class="muted">Q4 2026</span></div><div class="performance-bars" id="performanceBars"></div></article><article class="panel"><div class="panel-heading"><div><h2>Task distribution</h2><p>By current status</p></div></div><div class="distribution-list"><div><div><span>Completed</span><b>42%</b></div><div class="thin-track"><i style="width:42%;background:#22b981"></i></div></div><div><div><span>In progress</span><b>34%</b></div><div class="thin-track"><i style="width:34%;background:#7865ed"></i></div></div><div><div><span>In review</span><b>16%</b></div><div class="thin-track"><i style="width:16%;background:#4b9ce8"></i></div></div><div><div><span>To do</span><b>8%</b></div><div class="thin-track"><i style="width:8%;background:#f3a64a"></i></div></div></div></article></div>
+        </section>
+
+        <section class="page" id="page-notifications">
+          <div class="page-heading"><div><div class="eyebrow">PERSONAL / UPDATES</div><h1>Notifications</h1><p>Important updates from your projects and team.</p></div><button class="btn btn-secondary" id="markAllRead">✓ Mark all as read</button></div>
+          <div class="panel notifications-panel" id="notificationList"></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">PERSONAL / PREFERENCES</div><h1>Settings</h1><p>Manage your workspace preferences.</p></div></div>
+          <div class="settings-layout"><div class="settings-nav"><button class="selected">General</button><button>Appearance</button><button>Notifications</button><button>Workspace</button></div><div class="panel settings-panel"><h2>General preferences</h2><p>Customize how EPM works for you.</p><div class="setting-row"><div><strong>Appearance</strong><small>Choose your preferred interface theme.</small></div><select class="select-control" id="settingsTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></div><div class="setting-row"><div><strong>Compact sidebar</strong><small>Use a narrower navigation sidebar.</small></div><label class="switch"><input type="checkbox" id="compactSidebar"><span></span></label></div><div class="setting-row"><div><strong>Email notifications</strong><small>Receive important updates by email.</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>Weekly summary</strong><small>Get a weekly report of project progress.</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div class="setting-row"><div><strong>Default dashboard role</strong><small>Choose which dashboard opens by default.</small></div><select class="select-control"><option>Manager</option><option>Admin</option><option>Employee</option></select></div><button class="btn btn-primary" id="saveSettings">Save preferences</button></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><h2 id="modalTitle">Create project</h2><p id="modalSubtitle">Add a new project to your workspace.</p></div><button class="modal-close" id="modalClose" aria-label="Close">×</button></div>
+      <form id="entityForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Create project</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
