@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enterprise Project Management Dashboard (EPM)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">EPM<span>.</span></div>
+      <nav aria-label="Main">
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-page="overview"><span class="label">Overview</span></button>
+        <button class="nav-item" data-page="projects"><span class="label">Projects</span><span class="count" id="projectCount"></span></button>
+        <button class="nav-item" data-page="tasks"><span class="label">My tasks</span></button>
+        <button class="nav-item" data-page="kanban"><span class="label">Kanban board</span></button>
+        <button class="nav-item" data-page="team"><span class="label">Team</span></button>
+        <button class="nav-item" data-page="analytics"><span class="label">Analytics</span></button>
+        <div class="nav-label">Personal</div>
+        <button class="nav-item" data-page="notifications"><span class="label">Notifications</span><span class="dot" id="notifDot" hidden></span></button>
+        <button class="nav-item" data-page="settings"><span class="label">Settings</span></button>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn" id="menuBtn" aria-label="Open menu">Menu</button>
+        <div class="crumbs">Workspace / <strong id="crumb">Overview</strong></div>
+        <input id="globalSearch" class="search" type="search" placeholder="Search projects (press Enter)" aria-label="Search projects" />
+        <select id="roleSelect" class="select" aria-label="Dashboard role">
+          <option>Admin</option>
+          <option>Manager</option>
+          <option>Employee</option>
+        </select>
+        <button class="btn" id="themeBtn">Dark mode</button>
+        <div class="avatar" title="Shreyas More">SM</div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="page-overview"></section>
+        <section class="page" id="page-projects"></section>
+        <section class="page" id="page-tasks"></section>
+        <section class="page" id="page-kanban"></section>
+        <section class="page" id="page-team"></section>
+        <section class="page" id="page-analytics"></section>
+        <section class="page" id="page-notifications"></section>
+        <section class="page" id="page-settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle"></h2>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
